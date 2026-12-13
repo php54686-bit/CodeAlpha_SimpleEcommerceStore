@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Product Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        header {
+            background: #253b80;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .details {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .details h2 {
+            color: #253b80;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .price {
+            color: #16a34a;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #253b80;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #16275b;
+        }
+
+        button:disabled {
+            background: grey;
+            cursor: not-allowed;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #253b80;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🛍️ ShopEase</h1>
+        <p>Product Details</p>
+    </header>
+
+    <div class="container">
+
+        <div class="product-card">
+
+            <div class="image-section">
+                {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                {% else %}
+                <p>Product image not available</p>
+                {% endif %}
+            </div>
+
+            <div class="details">
+
+                <h2>{{ product.name }}</h2>
+
+                <p class="price">₹{{ product.price }}</p>
+
+                <p><strong>Category:</strong> {{ product.category }}</p>
+
+                <p><strong>Description:</strong> {{ product.description }}</p>
+
+                <p><strong>Available Stock:</strong> {{ product.stock }}</p>
+
+                {% if product.stock > 0 %}
+                <button id="addButton" data-id="{{ product.id }}" data-name="{{ product.name }}"
+                    data-price="{{ product.price }}" onclick="addToCart(this)">
+                    Add to Cart
+                </button>
+                {% else %}
+                <p style="color:red;"><strong>Out of Stock</strong></p>
+                {% endif %}
+
+                <br>
+
+                <a href="/" class="back">← Back to Home</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function addToCart(button) {
+            const id = Number(button.dataset.id);
+            const name = button.dataset.name;
+            const price = Number(button.dataset.price);
+
+            let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+            let existing = cart.find(item => Number(item.id) === id);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert("Product added to cart!");
+            window.location.href = "/cart/";
+        }
+    </script>
+
+</body>
+
+</html>

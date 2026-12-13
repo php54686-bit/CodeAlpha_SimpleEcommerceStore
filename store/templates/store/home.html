@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Online Shopping</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        header {
+            background: #253b80;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #253b80, #6750a4);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .search-box {
+            text-align: center;
+            margin: 30px 15px;
+        }
+
+        .search-box input {
+            width: 85%;
+            max-width: 550px;
+            padding: 15px;
+            border: 2px solid #253b80;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 30px 0;
+            color: #253b80;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            padding: 20px 6% 50px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .no-image {
+            background: #f0f0f0;
+            padding: 70px 10px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            margin: 10px 0;
+            color: #253b80;
+        }
+
+        .product-card h3 a {
+            color: #253b80;
+            text-decoration: none;
+        }
+
+        .product-card h3 a:hover {
+            color: #e63946;
+        }
+
+        .product-card p {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .price {
+            color: #e63946;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #253b80;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #e63946;
+        }
+
+        .details-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #253b80;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .details-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #253b80;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 8px;
+                display: inline-block;
+            }
+
+            .hero h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <section class="hero">
+            <h2>Welcome to ShopEase!</h2>
+            <p>Discover amazing products at great prices.</p>
+            <a href="#products" class="shop-btn">Shop Now</a>
+        </section>
+        <h1>🛍️ ShopEase</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/cart/">Cart</a>
+            <a href="/admin/">Admin</a>
+        
+            {% if user.is_authenticated %}
+            <span>Welcome, {{ user.username }}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to ShopEase!</h2>
+        <p>Discover amazing products at great prices.</p>
+    </section>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Search products..." onkeyup="searchProducts()">
+    </div>
+
+    <h2 class="section-title">Our Products</h2>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+            {% else %}
+            <div class="no-image">📦 No Image Available</div>
+            {% endif %}
+
+            <h3>
+                <a href="/product/{{ product.id }}/">
+                    {{ product.name }}
+                </a>
+            </h3>
+
+            <p>{{ product.description }}</p>
+
+            <p class="price">₹{{ product.price }}</p>
+
+            <p>Category: {{ product.category }}</p>
+
+            <p>Available Stock: {{ product.stock }}</p>
+
+            {% if product.stock > 0 %}
+            <button onclick="addToCart(
+                '{{ product.id }}',
+                '{{ product.name|escapejs }}',
+                '{{ product.price }}'
+            )">
+                Add to Cart 🛒
+            </button>
+            {% else %}
+            <p>Out of Stock</p>
+            {% endif %}
+
+            <br>
+
+            <a class="details-link" href="/product/{{ product.id }}/">
+                View Product Details →
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No products available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+        <p>Online Shopping Made Easy!</p>
+    </footer>
+
+    <script>
+
+        function addToCart(id, name, price) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let existing = cart.find(item => item.id == id);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: parseFloat(price),
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert(name + " added to cart successfully!");
+        }
+
+
+        function searchProducts() {
+
+            let input = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            let products = document.querySelectorAll(".product-card");
+
+            products.forEach(function (product) {
+
+                let name = product.querySelector("h3")
+                    .innerText.toLowerCase();
+
+                let description = product.querySelector("p")
+                    .innerText.toLowerCase();
+
+                if (name.includes(input) || description.includes(input)) {
+                    product.style.display = "";
+                } else {
+                    product.style.display = "none";
+                }
+
+            });
+        }
+
+    </script>
+
+</body>
+<footer>
+    <h3>🛍️ ShopEase</h3>
+    <p>Your trusted online shopping destination.</p>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+</html>
+.hero {
+background: linear-gradient(120deg, #123b72, #3985d6);
+color: white;
+text-align: center;
+padding: 65px 20px;
+border-radius: 12px;
+margin: 25px 5%;
+}
+
+.hero h2 {
+color: white;
+font-size: 32px;
+margin-bottom: 15px;
+}
+
+.hero p {
+font-size: 18px;
+margin-bottom: 25px;
+}
+
+.shop-btn {
+display: inline-block;
+background: white;
+color: #123b72;
+padding: 12px 25px;
+border-radius: 7px;
+text-decoration: none;
+font-weight: bold;
+}

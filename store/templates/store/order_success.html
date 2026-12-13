@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Order Successful</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        header {
+            background: #253b80;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .success-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #16a34a;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .details {
+            background: #f4f6fb;
+            padding: 22px;
+            border-radius: 8px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .details p {
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .total {
+            color: #253b80;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #253b80;
+            color: white;
+            padding: 14px 25px;
+            margin-top: 25px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .home-btn:hover {
+            background: #16275b;
+        }
+
+        footer {
+            background: #253b80;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .success-box {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🛍️ ShopEase</h1>
+        <p>Order Confirmation</p>
+    </header>
+
+    <div class="container">
+
+        <div class="success-box">
+
+            <div class="success-icon">✅</div>
+
+            <h2>Order Placed Successfully!</h2>
+
+            <p class="message">
+                Thank you for shopping with ShopEase.
+            </p>
+
+            <p class="message">
+                Your order has been received successfully.
+            </p>
+
+            <div class="details">
+
+                <p>
+                    <strong>Order ID:</strong>
+                    #{{ order.id }}
+                </p>
+
+                <p>
+                    <strong>Customer Name:</strong>
+                    {{ order.customer_name }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ order.email }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ order.phone }}
+                </p>
+
+                <p>
+                    <strong>Delivery Address:</strong>
+                    {{ order.address }}
+                </p>
+
+                <p class="total">
+                    Total Amount: ₹{{ order.total_amount }}
+                </p>
+
+            </div>
+
+            <a href="/" class="home-btn" onclick="localStorage.removeItem('cart')">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
